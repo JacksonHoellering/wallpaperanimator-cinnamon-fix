@@ -1,0 +1,15 @@
+[Unit]
+Description=Wallpaper Animator Cinnamon Fix
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+ExecStartPre=/bin/sleep 10
+ExecStart=/bin/bash /home/jacksonh/.local/bin/fix-wallpaper-animator.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
